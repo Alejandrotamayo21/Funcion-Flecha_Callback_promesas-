@@ -1,0 +1,1095 @@
+:root {
+    color-scheme: light;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    color: #3b1d0a;
+    background: #fff7ed;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    --color-canvas: #fff7ed;
+    --color-panel: #fff;
+    --color-ink: #3b1d0a;
+    --color-muted: #7c5a45;
+    --color-subtle: #a8846b;
+    --color-border: #fed7aa;
+    --color-blue: #ea580c;
+    --color-green: #ea580c;
+    --shadow-panel: 0 1px 2px rgb(59 29 10 / 5%), 0 8px 24px rgb(59 29 10 / 5%);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    background:
+        radial-gradient(ellipse at 82% 17%, rgb(234 88 12 / 6%), transparent 29rem),
+        radial-gradient(ellipse at 8% 50%, rgb(234 88 12 / 5%), transparent 26rem),
+        var(--color-canvas);
+    color: var(--color-ink);
+}
+
+a {
+    color: inherit;
+}
+
+.page-shell {
+    min-height: 100vh;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 64px;
+    padding: 0 max(24px, calc((100vw - 1060px) / 2));
+    border-bottom: 1px solid rgb(255 247 237 / 15%);
+    background: #9a3412;
+    color: #fff7ed;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    color: inherit;
+    font-size: 14px;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.brand-mark {
+    display: grid;
+    width: 31px;
+    height: 31px;
+    place-items: center;
+    border: 1px solid rgb(255 247 237 / 25%);
+    border-radius: 9px;
+    background: rgb(255 247 237 / 8%);
+    color: #fff7ed;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: -0.04em;
+}
+
+.brand-slash {
+    padding: 0 3px;
+    color: #fdba74;
+    font-weight: 400;
+}
+
+.repo-visibility {
+    padding: 5px 10px;
+    border: 1px solid rgb(255 247 237 / 22%);
+    border-radius: 999px;
+    color: #ffedd5;
+    font-size: 11px;
+    font-weight: 550;
+}
+
+.content {
+    width: min(100% - 40px, 920px);
+    margin: 0 auto;
+}
+
+.hero {
+    padding: 72px 0 42px;
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 18px;
+    color: var(--color-muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+.eyebrow-dot,
+.meta-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-green);
+    box-shadow: 0 0 0 3px rgb(234 88 12 / 12%);
+}
+
+.hero h1 {
+    max-width: 760px;
+    margin: 0;
+    font-size: clamp(38px, 6vw, 62px);
+    font-weight: 720;
+    letter-spacing: -0.065em;
+    line-height: 1.06;
+}
+
+.hero h1 span {
+    color: var(--color-green);
+}
+
+.hero-description {
+    max-width: 590px;
+    margin: 20px 0 0;
+    color: var(--color-muted);
+    font-size: 17px;
+    line-height: 1.65;
+}
+
+.hero-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+    color: var(--color-muted);
+    font-size: 13px;
+}
+
+.meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.meta-dot {
+    width: 7px;
+    height: 7px;
+}
+
+.meta-divider {
+    width: 1px;
+    height: 15px;
+    background: var(--color-border);
+}
+
+.lesson-section {
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background: var(--color-panel);
+    box-shadow: var(--shadow-panel);
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 65px;
+    padding: 0 24px;
+    border-bottom: 1px solid var(--color-border);
+    background: linear-gradient(180deg, #fff, #fffaf5);
+}
+
+.section-heading h2 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+}
+
+.branch-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 9px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--color-muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px;
+}
+
+.branch-badge::before {
+    width: 7px;
+    height: 7px;
+    border: 1.5px solid var(--color-subtle);
+    border-radius: 50%;
+    content: "";
+}
+
+.lesson-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 20px;
+}
+
+.lesson-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-height: 92px;
+    padding: 16px;
+    border: 1px solid var(--color-border);
+    border-radius: 9px;
+    background: #fff;
+    text-decoration: none;
+    transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease, background-color 160ms ease;
+}
+
+.lesson-card:hover {
+    transform: translateY(-2px);
+    border-color: #fdba74;
+    background: #fffaf5;
+    box-shadow: 0 5px 14px rgb(234 88 12 / 9%);
+}
+
+.lesson-card:focus-visible,
+.brand:focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 3px;
+}
+
+.lesson-index {
+    display: grid;
+    width: 39px;
+    height: 39px;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid #fed7aa;
+    border-radius: 9px;
+    background: #fff7ed;
+    color: var(--color-blue);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.lesson-card:nth-child(n + 4) .lesson-index {
+    border-color: #fed7aa;
+    background: #fff7ed;
+    color: var(--color-green);
+}
+
+.lesson-copy {
+    display: grid;
+    min-width: 0;
+    gap: 4px;
+}
+
+.lesson-title {
+    color: var(--color-ink);
+    font-size: 14px;
+    font-weight: 650;
+    line-height: 1.35;
+}
+
+.lesson-description {
+    color: var(--color-muted);
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.lesson-arrow {
+    margin-left: auto;
+    color: #a8846b;
+    font-size: 17px;
+    transition: color 160ms ease, transform 160ms ease;
+}
+
+.lesson-card:hover .lesson-arrow {
+    transform: translate(2px, -2px);
+    color: var(--color-blue);
+}
+
+.page-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 24px 2px 38px;
+    color: var(--color-subtle);
+    font-size: 12px;
+}
+
+.footer-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.footer-label::before {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-green);
+    content: "";
+}
+
+@media (max-width: 620px) {
+    .topbar {
+        min-height: 58px;
+        padding: 0 18px;
+    }
+
+    .content {
+        width: min(100% - 32px, 440px);
+    }
+
+    .hero {
+        padding: 52px 0 30px;
+    }
+
+    .hero-description {
+        font-size: 15px;
+    }
+
+    .lesson-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 14px;
+    }
+
+    .section-heading {
+        min-height: 59px;
+        padding: 0 16px;
+    }
+
+    .page-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+        padding-top: 20px;
+    }
+}
+
+@media (max-width: 380px) {
+    .repo-visibility {
+        font-size: 10px;
+    }
+
+    .hero-meta {
+        flex-wrap: wrap;
+        row-gap: 9px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+.lesson-page {
+    background:
+        radial-gradient(ellipse at 82% 17%, rgb(234 88 12 / 6%), transparent 29rem),
+        radial-gradient(ellipse at 8% 50%, rgb(234 88 12 / 5%), transparent 26rem),
+        var(--color-canvas);
+}
+
+.lesson-badge {
+    color: #ffedd5;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px;
+}
+
+.lesson-content {
+    width: min(100% - 40px, 840px);
+    margin: 0 auto;
+    padding: 54px 0 64px;
+}
+
+.lesson-heading {
+    margin-bottom: 27px;
+}
+
+.lesson-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 15px;
+    color: var(--color-muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+.lesson-kicker::before {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-green);
+    box-shadow: 0 0 0 3px rgb(234 88 12 / 12%);
+    content: "";
+}
+
+.lesson-heading h1 {
+    margin: 0;
+    font-size: clamp(32px, 5vw, 46px);
+    font-weight: 720;
+    letter-spacing: -0.055em;
+    line-height: 1.12;
+}
+
+.lesson-summary {
+    max-width: 650px;
+    margin: 13px 0 0;
+    color: var(--color-muted);
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+.lesson-panel {
+    padding: 25px;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background: var(--color-panel);
+    box-shadow: var(--shadow-panel);
+}
+
+.lesson-panel + .lesson-panel {
+    margin-top: 20px;
+}
+
+.panel-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    margin-bottom: 22px;
+}
+
+.panel-icon {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid #fed7aa;
+    border-radius: 9px;
+    background: #fff7ed;
+    color: var(--color-green);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.panel-heading h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+}
+
+.panel-heading p {
+    margin: 5px 0 0;
+    color: var(--color-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.lesson-form {
+    display: grid;
+    justify-items: stretch;
+    gap: 12px;
+}
+
+.lesson-form button {
+    justify-self: start;
+}
+
+.lesson-form label,
+.campo > label {
+    color: var(--color-ink);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.lesson-form input,
+.lesson-form select,
+.lesson-form textarea,
+.campo input:not([type="radio"]),
+.campo select,
+.campo textarea {
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 12px;
+    border: 1px solid #fed7aa;
+    border-radius: 7px;
+    background: #fff;
+    color: var(--color-ink);
+    font: inherit;
+    font-size: 14px;
+    transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.lesson-form input:focus,
+.lesson-form select:focus,
+.lesson-form textarea:focus,
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+    border-color: #ea580c;
+    outline: none;
+    box-shadow: 0 0 0 3px rgb(234 88 12 / 14%);
+}
+
+.lesson-form input::placeholder,
+.campo input::placeholder,
+.campo textarea::placeholder {
+    color: #a8846b;
+}
+
+.lesson-form button,
+.lesson-page button {
+    min-height: 38px;
+    padding: 8px 15px;
+    border: 1px solid rgb(234 88 12 / 35%);
+    border-radius: 7px;
+    background: linear-gradient(180deg, #fb923c, #ea580c);
+    box-shadow: 0 1px 0 rgb(59 29 10 / 10%);
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    transition: filter 140ms ease, transform 140ms ease;
+}
+
+.lesson-form button:hover,
+.lesson-page button:hover {
+    filter: brightness(1.06);
+}
+
+.lesson-form button:active,
+.lesson-page button:active {
+    transform: translateY(1px);
+}
+
+.lesson-form button:focus-visible,
+.lesson-page button:focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 3px;
+}
+
+.lesson-feedback {
+    min-height: 20px;
+    margin: 5px 0 0;
+    color: var(--color-muted);
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.lesson-panel ul {
+    display: grid;
+    gap: 8px;
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.lesson-panel li {
+    padding: 11px 13px;
+    border: 1px solid #ffedd5;
+    border-radius: 7px;
+    background: #fff7ed;
+    color: var(--color-muted);
+    font-size: 13px;
+}
+
+.lesson-panel li strong {
+    color: var(--color-ink);
+}
+
+.registration-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-items: stretch;
+    gap: 17px;
+}
+
+.campo {
+    display: grid;
+    align-content: start;
+    gap: 7px;
+}
+
+.campo small {
+    min-height: 15px;
+    color: #cf222e;
+    font-size: 11px;
+}
+
+.campo:has(textarea),
+.campo:has(.radios),
+.registration-form > button {
+    grid-column: 1 / -1;
+}
+
+.radios {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 8px 0;
+}
+
+.radios label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--color-muted);
+    font-size: 13px;
+}
+
+.radios input {
+    accent-color: var(--color-green);
+}
+
+.registration-form > button + button {
+    margin-top: -6px;
+    border-color: var(--color-border);
+    background: #fff7ed;
+    color: var(--color-ink);
+}
+
+.lesson-status {
+    min-height: 20px;
+    margin: 15px 0 0;
+    color: var(--color-muted);
+    font-size: 13px;
+}
+
+.learner-table-wrap {
+    overflow-x: auto;
+}
+
+.learner-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    text-align: left;
+}
+
+.learner-table th,
+.learner-table td {
+    padding: 11px 12px;
+    border: 1px solid var(--color-border);
+    white-space: nowrap;
+}
+
+.learner-table th {
+    background: #fff7ed;
+    color: var(--color-muted);
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.learner-table td {
+    color: var(--color-ink);
+}
+
+.learner-table td[colspan] {
+    color: var(--color-muted);
+    text-align: center;
+}
+
+@media (max-width: 620px) {
+    .lesson-content {
+        width: min(100% - 32px, 440px);
+        padding: 38px 0 48px;
+    }
+
+    .lesson-panel {
+        padding: 19px;
+    }
+
+    .registration-form {
+        grid-template-columns: 1fr;
+    }
+
+    .campo:has(textarea),
+    .campo:has(.radios),
+    .registration-form > button {
+        grid-column: auto;
+    }
+}
+
+body:has(> nav),
+body:has(> section),
+body:has(> form) {
+    display: flow-root;
+    position: relative;
+    padding: 0 0 56px;
+}
+
+body:has(> .page-shell) {
+    padding: 0;
+}
+
+body:has(> section),
+body:has(> form) {
+    background:
+        radial-gradient(ellipse at 82% 17%, rgb(234 88 12 / 6%), transparent 29rem),
+        radial-gradient(ellipse at 8% 50%, rgb(234 88 12 / 5%), transparent 26rem),
+        var(--color-canvas);
+}
+
+body:has(> section):not(:has(> nav))::before,
+body:has(> form)::before {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 64px;
+    background: #9a3412;
+    content: "";
+}
+
+body:has(> nav) > nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 64px;
+    margin: 0;
+    padding: 0 max(24px, calc((100vw - 1060px) / 2));
+    border-bottom: 1px solid rgb(255 247 237 / 15%);
+    background: #9a3412;
+}
+
+body:has(> nav) > nav::before {
+    display: grid;
+    width: 31px;
+    height: 31px;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid rgb(255 247 237 / 25%);
+    border-radius: 9px;
+    background: rgb(255 247 237 / 8%);
+    color: #fff7ed;
+    content: "JS";
+    font-size: 11px;
+    font-weight: 750;
+}
+
+body:has(> nav) > nav a {
+    color: #ffedd5;
+    font-size: 13px;
+    font-weight: 550;
+    text-decoration: none;
+}
+
+body:has(> nav) > nav a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+body:has(> nav) > nav a:focus-visible {
+    border-radius: 3px;
+    outline: 2px solid #fdba74;
+    outline-offset: 4px;
+}
+
+body > section {
+    width: min(100% - 40px, 840px);
+    margin: 48px auto 0;
+    padding: 25px;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background: var(--color-panel);
+    box-shadow: var(--shadow-panel);
+}
+
+body:has(> section):not(:has(> nav)) > section {
+    margin-top: 108px;
+}
+
+body > section h2 {
+    margin: 0 0 21px;
+    font-size: 19px;
+    font-weight: 680;
+    letter-spacing: -0.035em;
+}
+
+body > section form {
+    display: grid;
+    gap: 11px;
+}
+
+body > section form br {
+    display: none;
+}
+
+body > section label,
+body > form label {
+    color: var(--color-ink);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+body > section input:not([type="submit"]),
+body > section select,
+body > form input:not([type="radio"]),
+body > form select,
+body > form textarea {
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 7px;
+    background: #fff;
+    color: var(--color-ink);
+    font: inherit;
+    font-size: 14px;
+    transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+body > section input:focus,
+body > section select:focus,
+body > form input:focus,
+body > form select:focus,
+body > form textarea:focus {
+    border-color: var(--color-blue);
+    outline: none;
+    box-shadow: 0 0 0 3px rgb(234 88 12 / 14%);
+}
+
+body > section input::placeholder,
+body > form input::placeholder,
+body > form textarea::placeholder {
+    color: var(--color-subtle);
+}
+
+body > section button,
+body > section input[type="submit"],
+body > form button {
+    justify-self: start;
+    min-height: 38px;
+    padding: 8px 15px;
+    border: 1px solid rgb(234 88 12 / 35%);
+    border-radius: 7px;
+    background: linear-gradient(180deg, #fb923c, #ea580c);
+    box-shadow: 0 1px 0 rgb(59 29 10 / 10%);
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    transition: filter 140ms ease, transform 140ms ease;
+}
+
+body > section button:hover,
+body > section input[type="submit"]:hover,
+body > form button:hover {
+    filter: brightness(1.06);
+}
+
+body > section button:focus-visible,
+body > section input[type="submit"]:focus-visible,
+body > form button:focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 3px;
+}
+
+body > section p,
+body > section div[id^="resultado"],
+body > section small,
+body > form + p {
+    color: var(--color-muted);
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+body > section ul {
+    display: grid;
+    gap: 8px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+body > section li {
+    padding: 11px 13px;
+    border: 1px solid #ffedd5;
+    border-radius: 7px;
+    background: #fff7ed;
+    color: var(--color-muted);
+    font-size: 13px;
+}
+
+body > section li strong {
+    color: var(--color-ink);
+}
+
+body:has(> form) > h1 {
+    width: min(100% - 40px, 840px);
+    margin: 98px auto 8px;
+    font-size: clamp(32px, 5vw, 46px);
+    font-weight: 720;
+    letter-spacing: -0.055em;
+    line-height: 1.12;
+}
+
+body:has(> form) > p:first-of-type {
+    width: min(100% - 40px, 840px);
+    margin: 0 auto 24px;
+    color: var(--color-muted);
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+body > form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+    width: min(100% - 40px, 840px);
+    margin: 0 auto;
+    padding: 25px;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background: var(--color-panel);
+    box-shadow: var(--shadow-panel);
+}
+
+.campo {
+    display: grid;
+    align-content: start;
+    gap: 7px;
+}
+
+.campo small {
+    min-height: 15px;
+    color: #cf222e;
+    font-size: 11px;
+}
+
+.campo:has(textarea),
+.campo:has(.radios),
+body > form > button {
+    grid-column: 1 / -1;
+}
+
+.radios {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 8px 0;
+}
+
+.radios label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--color-muted);
+    font-size: 13px;
+}
+
+.radios input {
+    accent-color: var(--color-green);
+}
+
+body > form > button + button {
+    margin-top: -6px;
+    border-color: var(--color-border);
+    background: #fff7ed;
+    color: var(--color-ink);
+}
+
+body > form + p {
+    width: min(100% - 40px, 840px);
+    min-height: 20px;
+    margin: 14px auto 0;
+}
+
+body:has(> form) > h2 {
+    width: min(100% - 40px, 1100px);
+    margin: 34px auto 13px;
+    font-size: 18px;
+    letter-spacing: -0.03em;
+}
+
+body:has(> form) > table {
+    display: block;
+    width: min(100% - 40px, 1100px);
+    margin: 0 auto;
+    overflow-x: auto;
+    border-collapse: collapse;
+    background: #fff;
+    font-size: 13px;
+}
+
+body:has(> form) > table th,
+body:has(> form) > table td {
+    padding: 11px 12px;
+    border: 1px solid var(--color-border);
+    white-space: nowrap;
+}
+
+body:has(> form) > table th {
+    background: #fff7ed;
+    color: var(--color-muted);
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: 0.04em;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+body:has(> form) > table td {
+    color: var(--color-ink);
+}
+
+body:has(> form) > table td[colspan] {
+    color: var(--color-muted);
+    text-align: center;
+}
+
+@media (max-width: 620px) {
+    body:has(> nav) > nav {
+        min-height: 58px;
+        padding: 0 18px;
+    }
+
+    body > section {
+        width: min(100% - 32px, 440px);
+        margin-top: 32px;
+        padding: 19px;
+    }
+
+    body:has(> section):not(:has(> nav)) > section {
+        margin-top: 96px;
+    }
+
+    body:has(> form) > h1 {
+        width: min(100% - 32px, 440px);
+        margin-top: 86px;
+    }
+
+    body:has(> form) > p:first-of-type,
+    body > form,
+    body > form + p {
+        width: min(100% - 32px, 440px);
+    }
+
+    body > form {
+        grid-template-columns: 1fr;
+        padding: 19px;
+    }
+
+    .campo:has(textarea),
+    .campo:has(.radios),
+    body > form > button {
+        grid-column: auto;
+    }
+
+    body:has(> form) > h2,
+    body:has(> form) > table {
+        width: min(100% - 32px, 440px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body > section button,
+    body > section input[type="submit"] {
+        transition: none;
+    }
+}
